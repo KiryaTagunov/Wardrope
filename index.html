@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>StyleCapsule — Капсульный гардероб</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- дополнительная настройка Tailwind для более плавных переходов и стилей -->
+    <style>
+        /* микро-кастом для плавного скролла и улучшения отображения */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #FDFBF7 0%, #F4EFE6 100%);
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+        }
+        .btn-transition {
+            transition: all 0.2s;
+        }
+        .btn-transition:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body class="gradient-bg text-gray-800">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-gray-200/60 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex flex-wrap items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl font-bold bg-gradient-to-r from-amber-800 to-gray-700 bg-clip-text text-transparent">StyleCapsule</span>
+                <span class="text-xs font-medium bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">капсула</span>
+            </div>
+            <nav class="hidden md:flex items-center space-x-8 text-gray-600 font-medium">
+                <a href="#how-it-works" class="hover:text-amber-700 transition">Как работает</a>
+                <a href="#pricing" class="hover:text-amber-700 transition">Тарифы</a>
+                <a href="#apply" class="bg-gray-900 text-white px-5 py-2 rounded-full text-sm hover:bg-amber-800 transition shadow-md">Оформить</a>
+            </nav>
+            <!-- мобильное меню (упрощенно, якоря работают) -->
+            <div class="md:hidden flex items-center gap-3">
+                <a href="#apply" class="bg-gray-900 text-white px-4 py-1.5 rounded-full text-sm">Заявка</a>
+                <button id="mobileMenuBtn" class="text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+        <!-- мобильное выпадающее меню (простое) -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white/95 border-b border-gray-200 px-6 py-3 flex flex-col space-y-3 text-gray-700 font-medium">
+            <a href="#how-it-works" class="hover:text-amber-700 py-1">Как работает</a>
+            <a href="#pricing" class="hover:text-amber-700 py-1">Тарифы</a>
+            <a href="#apply" class="hover:text-amber-700 py-1 font-semibold">Оформить →</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO секция: заголовок, подзаголовок, кнопки-якоря + SVG-иллюстрация (вешалка + пиджак/футболка + цветовые плашки) -->
+        <section class="container mx-auto px-6 py-12 md:py-20 flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+            <!-- левая часть с текстом -->
+            <div class="flex-1 text-center md:text-left">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 leading-tight">
+                    Капсульный гардероб <br> 
+                    <span class="bg-gradient-to-r from-amber-700 to-stone-600 bg-clip-text text-transparent">под ваш стиль</span>
+                </h1>
+                <p class="text-lg text-gray-600 mt-6 max-w-lg mx-auto md:mx-0">
+                    База + готовые образы на каждый день. Экономия времени, безупречный вид и никакого хаоса в шкафу.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4 mt-8">
+                    <a href="#apply" class="bg-gray-900 text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-amber-800 transition btn-transition">Собрать капсулу</a>
+                    <a href="#how-it-works" class="border border-gray-400 text-gray-700 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition btn-transition">Как это работает</a>
+                </div>
+            </div>
+            <!-- правая SVG-иллюстрация: вешалка + пиджак/футболка + цветовые плашки, модный градиент -->
+            <div class="flex-1 flex justify-center max-w-md md:max-w-lg">
+                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-xl">
+                    <defs>
+                        <linearGradient id="fashionGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E8D9C5"/>
+                            <stop offset="50%" stop-color="#C7B69E"/>
+                            <stop offset="100%" stop-color="#A68F73"/>
+                        </linearGradient>
+                        <linearGradient id="hangerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#BF9F7A"/>
+                            <stop offset="100%" stop-color="#9C7C58"/>
+                        </linearGradient>
+                        <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#D9C2A7"/>
+                            <stop offset="100%" stop-color="#BFA27E"/>
+                        </linearGradient>
+                        <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+                            <feDropShadow dx="2" dy="4" stdDeviation="6" flood-opacity="0.15"/>
+                        </filter>
+                    </defs>
+                    <!-- фоновая цветовая плашка модный градиент (задний план) -->
+                    <rect x="40" y="40" width="320" height="320" rx="40" fill="url(#fashionGrad)" opacity="0.2" />
+                    <!-- вешалка (верхняя часть) -->
+                    <g filter="url(#shadow)">
+                        <!-- крючок вешалки -->
+                        <path d="M195 70 L195 95 Q195 105 190 105 L180 105 Q172 105 172 98 L172 92" stroke="url(#hangerGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <!-- плечики (треугольник) -->
+                        <path d="M135 105 L265 105 L200 150 L135 105Z" fill="#CBB292" stroke="#A5825E" stroke-width="2"/>
+                        <path d="M135 105 L200 150 L265 105" fill="none" stroke="#EAD9C4" stroke-width="2" stroke-dasharray="4 2"/>
+                    </g>
+                    <!-- пиджак / футболка (стилизованная одежда) -->
+                    <g filter="url(#shadow)">
+                        <!-- основа пиджака/жакета -->
+                        <path d="M152 140 L200 195 L248 140 L258 150 L248 190 L200 280 L152 190 L142 150 Z" fill="url(#shirtGrad)" stroke="#A17F5E" stroke-width="2"/>
+                        <!-- воротник -->
+                        <path d="M182 148 L200 170 L218 148 L210 144 L200 152 L190 144 Z" fill="#E7D2BB" stroke="#A68563" stroke-width="1.5"/>
+                        <!-- пуговицы -->
+                        <circle cx="200" cy="185" r="4" fill="#6B4F32"/>
+                        <circle cx="200" cy="210" r="4" fill="#6B4F32"/>
+                        <circle cx="200" cy="235" r="4" fill="#6B4F32"/>
+                        <!-- карманы -->
+                        <rect x="163" y="190" width="22" height="24" rx="3" fill="#C6A883" stroke="#9C7753" stroke-width="1.2"/>
+                        <rect x="215" y="190" width="22" height="24" rx="3" fill="#C6A883" stroke="#9C7753" stroke-width="1.2"/>
+                    </g>
+                    <!-- футболка рядом (второй элемент) минималистично, чтобы показать вариативность -->
+                    <g transform="translate(260, 210) rotate(12)" filter="url(#shadow)">
+                        <path d="M0 0 L30 0 L40 15 L30 30 L15 45 L0 30 L-10 15 Z" fill="#E2CDB0" stroke="#B5926F" stroke-width="1.8"/>
+                        <path d="M5 4 L15 15 L25 4" fill="none" stroke="#C9AE8A" stroke-width="2"/>
+                        <circle cx="15" cy="22" r="2.5" fill="#7C5D3E"/>
+                    </g>
+                    <!-- цветовые плашки (модные акценты) -->
+                    <rect x="70" y="280" width="48" height="18" rx="9" fill="#B8734A" opacity="0.8" />
+                    <rect x="130" y="280" width="48" height="18" rx="9" fill="#2F4F4F" opacity="0.8" />
+                    <rect x="190" y="280" width="48" height="18" rx="9" fill="#D4B483" opacity="0.8" />
+                    <rect x="250" y="280" width="48" height="18" rx="9" fill="#6F4E2E" opacity="0.8" />
+                    <!-- декоративные линии моды -->
+                    <path d="M60 320 L340 320" stroke="#CDB79E" stroke-width="2" stroke-dasharray="6 6" opacity="0.6"/>
+                    <circle cx="90" cy="340" r="6" fill="#C27E55" />
+                    <circle cx="130" cy="340" r="6" fill="#3D5A5A" />
+                    <circle cx="170" cy="340" r="6" fill="#DEB887" />
+                    <circle cx="210" cy="340" r="6" fill="#836E4E" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- Как работает: 3 шага -->
+        <section id="how-it-works" class="container mx-auto px-6 py-16 md:py-20">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Как работает StyleCapsule</h2>
+                <p class="text-gray-500 mt-3">Три шага к идеальному гардеробу без лишнего</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white/70 backdrop-blur-sm p-6 rounded-3xl shadow-md text-center card-hover">
+                    <div class="w-14 h-14 bg-amber-100 text-amber-800 rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-5">1</div>
+                    <h3 class="text-xl font-semibold">Анализ стиля</h3>
+                    <p class="text-gray-600 mt-2">Вы рассказываете о предпочтениях, образе жизни и любимых цветах.</p>
+                </div>
+                <div class="bg-white/70 backdrop-blur-sm p-6 rounded-3xl shadow-md text-center card-hover">
+                    <div class="w-14 h-14 bg-amber-100 text-amber-800 rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-5">2</div>
+                    <h3 class="text-xl font-semibold">Подбор капсулы</h3>
+                    <p class="text-gray-600 mt-2">Эксперты составляют базу из 12-18 вещей + готовые образы на каждый день.</p>
+                </div>
+                <div class="bg-white/70 backdrop-blur-sm p-6 rounded-3xl shadow-md text-center card-hover">
+                    <div class="w-14 h-14 bg-amber-100 text-amber-800 rounded-2xl flex items-center justify-center text-2xl font-bold mx-auto mb-5">3</div>
+                    <h3 class="text-xl font-semibold">Готовые луки</h3>
+                    <p class="text-gray-600 mt-2">Получаете чек-лист и ссылки на вещи, а также 30+ комбинаций “надеть не думая”.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Тарифы: Start / Plus / Pro -->
+        <section id="pricing" class="container mx-auto px-6 py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Тарифы</h2>
+                <p class="text-gray-500 mt-2">Выберите пакет, который подходит именно вам</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Start -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover border border-gray-100">
+                    <div class="p-6 pb-2">
+                        <h3 class="text-2xl font-bold">Start</h3>
+                        <div class="mt-2 flex items-baseline"><span class="text-4xl font-extrabold">4 990 ₽</span><span class="text-gray-500 ml-2">единоразово</span></div>
+                        <ul class="mt-6 space-y-3 text-gray-700">
+                            <li class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>База капсулы (12 вещей)</li>
+                            <li class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>10 готовых образов</li>
+                            <li class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Список магазинов</li>
+                            <li class="flex items-center gap-2 text-gray-500"><svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 01-1 1h-2a1 1 0 01-1-1v-2h-4v2a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" clip-rule="evenodd"/></svg>Консультация стилиста (базовая)</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 pt-2"><a href="#apply" class="block text-center bg-gray-100 text-gray-800 font-semibold py-3 rounded-xl hover:bg-amber-800 hover:text-white transition">Выбрать</a></div>
+                </div>
+                <!-- Plus (рекомендуемый) -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover border-2 border-amber-400 relative">
+                    <div class="absolute top-4 right-4 bg-amber-500 text-white text-xs px-3 py-1 rounded-full font-bold">Популярный</div>
+                    <div class="p-6 pb-2">
+                        <h3 class="text-2xl font-bold">Plus</h3>
+                        <div class="mt-2 flex items-baseline"><span class="text-4xl font-extrabold">9 990 ₽</span><span class="text-gray-500 ml-2">единоразово</span></div>
+                        <ul class="mt-6 space-y-3 text-gray-700">
+                            <li class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>База+ (18 вещей, 3 сезона)</li>
+                            <li class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>25+ готовых луков по ситуациям</li>
+                            <li class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Персональный чек-лист</li>
+                            <li class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Звонок стилиста 45 мин</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 pt-2"><a href="#apply" class="block text-center bg-amber-700 text-white font-semibold py-3 rounded-xl hover:bg-amber-800 transition shadow">Выбрать</a></div>
+                </div>
+                <!-- Pro -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover border border-gray-100">
+                    <div class="p-6 pb-2">
+                        <h3 class="text-2xl font-bold">Pro</h3>
+                        <div class="mt-2 flex items-baseline"><span class="text-4xl font-extrabold">14 990 ₽</span><span class="text-gray-500 ml-2">единоразово</span></div>
+                        <ul class="mt-6 space-y-3 text-gray-700">
+                            <li class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Премиум капсула (24 вещи + аксессуары)</li>
+                            <li class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>40+ образов + вечерние выходы</li>
+                            <li class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Видео-консультация 1.5 часа</li>
+                            <li class="flex items-center gap-2"><svg class="w-5 h-5 text-amber-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>Персональный трекер образов</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 pt-2"><a href="#apply" class="block text-center bg-gray-100 text-gray-800 font-semibold py-3 rounded-xl hover:bg-amber-800 hover:text-white transition">Выбрать</a></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Оформление заявки (#apply) форма с валидацией -->
+        <section id="apply" class="container mx-auto px-6 py-16 md:py-20">
+            <div class="max-w-2xl mx-auto bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl p-6 md:p-10 border border-gray-200">
+                <h2 class="text-2xl md:text-3xl font-bold text-center">Получите готовую капсулу</h2>
+                <p class="text-center text-gray-500 mb-8">Оставьте заявку — мы свяжемся, чтобы уточнить предпочтения</p>
+                <form id="capsuleForm" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Имя <span class="text-red-500">*</span></label>
+                        <input type="text" id="name" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none transition" placeholder="Анна">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Телефон <span class="text-red-500">*</span></label>
+                        <input type="tel" id="phone" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none transition" placeholder="+7 999 123-45-67">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Тариф <span class="text-red-500">*</span></label>
+                        <select id="tariff" class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white focus:ring-2 focus:ring-amber-400">
+                            <option value="">Выберите тариф</option>
+                            <option value="Start">Start — 4 990 ₽</option>
+                            <option value="Plus">Plus — 9 990 ₽</option>
+                            <option value="Pro">Pro — 14 990 ₽</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Комментарий (необязательно)</label>
+                        <textarea id="comment" rows="3" class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-amber-400 outline-none" placeholder="Ваши пожелания по стилю, цветам, случаям..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-gray-900 hover:bg-amber-800 text-white font-bold py-3 rounded-xl transition shadow-md btn-transparent">Получить капсулу</button>
+                    <p class="text-xs text-gray-400 text-center mt-4">Нажимая на кнопку, вы соглашаетесь с обработкой данных. Мы свяжемся с вами в течение 24 часов.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white/70 border-t border-gray-200 mt-10">
+        <div class="container mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-gray-500 text-sm">© 2025 StyleCapsule — капсульный гардероб для жизни в стиле</div>
+            <div class="flex gap-6 text-sm text-gray-500">
+                <a href="#" class="hover:text-amber-700">Политика конфиденциальности</a>
+                <a href="#" class="hover:text-amber-700">Пользовательское соглашение</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Только JS для формы заявки: поля Имя, Телефон, Тариф, Комментарий(необяз.)
+        const form = document.getElementById('capsuleForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const tariff = document.getElementById('tariff').value;
+
+            if (name === '' || phone === '' || tariff === '') {
+                alert('Заполните имя, телефон и выберите тариф.');
+            } else {
+                alert('Принято! Мы свяжемся и уточним предпочтения.');
+                // Опционально: можно очистить форму, но необязательно по заданию.
+                // document.getElementById('capsuleForm').reset(); 
+                // оставим данные, но для удобства закомментируем.
+            }
+        });
+
+        // Простое мобильное меню (дополнительно для удобства)
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenuDiv = document.getElementById('mobileMenu');
+        if (mobileBtn && mobileMenuDiv) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenuDiv.classList.toggle('hidden');
+            });
+            // закрывать при клике на ссылку
+            const mobileLinks = mobileMenuDiv.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenuDiv.classList.add('hidden');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
